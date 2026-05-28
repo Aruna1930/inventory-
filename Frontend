@@ -1,0 +1,21 @@
+import streamlit as st 
+import pandas as pd 
+ 
+st.title("Locomatics Centralized Maintenance Dashboard") 
+ 
+# Sidebar for Input 
+st.sidebar.header("Admin Panel") 
+bay_id = st.sidebar.selectbox("Select Bay", ["Bay 01", "Bay 
+02", "Bay 03", "Bay 04"]) 
+loco_vin = st.sidebar.text_input("Locomotive VIN",value="WAP-7-37021") 
+eng_phone = st.sidebar.text_input("Engineer Phone", 
+value="+91 98765 43210") 
+ 
+if st.sidebar.button("Submit"): 
+    update_db(bay_id, loco_vin, eng_phone) 
+    st.sidebar.success(f"{bay_id} linked to {loco_vin}") 
+ 
+# Real-Time Table 
+st.subheader("Real-Time Inventory Table") 
+df = get_latest_logs_from_db() # Function to fetch SQL data 
+st.table(df)

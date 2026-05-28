@@ -1,0 +1,18 @@
+from twilio.rest import Client 
+def send_alert(bay, vin, phone): 
+    account_sid = 'YOUR_TWILIO_SID' 
+    auth_token = 'YOUR_TWILIO_TOKEN' 
+    client = Client(account_sid, auth_token) 
+ 
+    message_body = (f"    LOCOMATICS ALERT\n" 
+                    f"Status: Critical (Empty)\n" 
+                    f"Bin: {bay}\n" 
+                    f"Locomotive: {vin}\n" 
+                    f"Please restock immediately.") 
+ 
+    message = client.messages.create( 
+        from_='whatsapp:+14155238886', 
+        body=message_body, 
+        to=f'whatsapp:{phone}'
+    )
+return message.sid

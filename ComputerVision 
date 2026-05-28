@@ -1,0 +1,25 @@
+import tensorflow as tf 
+import cv2 
+ 
+# Load pre-trained Faster R-CNN Model 
+model = 
+tf.saved_model.load('models/locomatics_efficientdet_v1') 
+ 
+def run_inference(frame): 
+    # Pre-processing: Resize to 224x224 as per model 
+requirements 
+    input_tensor = tf.convert_to_tensor(frame) 
+    input_tensor = input_tensor[tf.newaxis,...]
+    # Running the model 
+    detections = model(input_tensor) 
+     
+    # Logic for Alert Trigger (Classes c1-c9 = Stockout) 
+    confidence = detections['detection_scores'][0][0].numpy() 
+    class_id = int(detections['detection_classes'][0][0].numpy()) 
+ 
+    if confidence > 0.90: 
+        if class_id == 6: 
+            return "OBSTRUCTION_DETECTED" 
+        elif class_id != 0: 
+            return "EMPTY_ALERT" 
+    return "STOCK_OK"

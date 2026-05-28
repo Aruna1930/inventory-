@@ -1,0 +1,14 @@
+Creating the Stockout Events Table 
+CREATE TABLE stockout_events ( 
+    id INT AUTO_INCREMENT PRIMARY KEY, 
+    bay_id VARCHAR(10), 
+    loco_vin VARCHAR(20), 
+    material VARCHAR(50), 
+    status VARCHAR(10), 
+    timestamp TIMESTAMP DEFAULT 
+CURRENT_TIMESTAMP, 
+    msg_sent BOOLEAN 
+); 
+ -- Fetching data for the Dashboard 
+SELECT * FROM stockout_events ORDER BY timestamp 
+DESC LIMIT 10;
